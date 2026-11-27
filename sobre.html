@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EducaMundo - Sobre o Projeto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--azul:#102D55;--menta:#35C9A0;--verde:#168C70;--fundo:#F4F7FB;--texto:#53657A;--borda:#E0E7EF}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--azul);font-family:'Nunito',sans-serif}
+header{background:#fff;padding:14px 20px;border-bottom:1px solid var(--borda)}
+.cabecalho{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+header h2{margin:0;color:var(--azul);font:700 26px 'Poppins',sans-serif}
+.logo{color:var(--menta)}
+.cabecalho-direita{display:flex;align-items:center;gap:20px}
+.slogan{margin:0;color:var(--texto);font-size:15px}
+nav{position:sticky;top:0;z-index:10;padding:10px;text-align:center;background:var(--azul);box-shadow:0 4px 14px rgba(16,45,85,.18)}
+nav a{display:inline-block;margin:2px 4px;padding:8px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current="page"]{background:var(--menta);color:var(--azul)}
+main{max-width:1150px;margin:auto;padding:28px 20px 45px}
+section{background:#fff;border-radius:18px;padding:30px;margin:24px 0;box-shadow:0 8px 24px rgba(16,45,85,.07)}
+h1,h2,h3{font-family:'Poppins',sans-serif}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:58px 25px;background:linear-gradient(135deg,#102D55,#1B4A7E)}
+.hero:after{content:"";position:absolute;width:250px;height:250px;right:-85px;top:-115px;border-radius:50%;background:rgba(53,201,160,.2)}
+.hero>*{position:relative;z-index:1}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px)}
+.hero p{max-width:700px;margin:auto;color:#E8EFF7;font-size:17px;line-height:1.7}
+.linha-menta{color:var(--menta)!important;font-weight:800;margin-bottom:10px!important}
+.titulo-secao{margin:0 0 8px;color:var(--verde);font-size:25px}
+.introducao{color:var(--texto);margin-top:0;line-height:1.7}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.cartao{border:1px solid var(--borda);border-radius:14px;padding:22px;background:#fff;transition:transform .2s,box-shadow .2s}
+.cartao:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(16,45,85,.09)}
+.cartao h3{margin:8px 0;color:var(--azul);font-size:19px}
+.cartao p{color:var(--texto);line-height:1.6}
+.etiqueta{color:var(--verde);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.acao,.botao{display:inline-block;border:0;border-radius:8px;padding:11px 17px;background:var(--menta);color:var(--azul);font:800 14px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.acao:hover,.botao:hover{background:#25B48D}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #B9C8D8;border-radius:9px;font:inherit;color:var(--azul);background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(53,201,160,.45);outline-offset:2px}
+label{display:block;font-weight:800;margin:14px 0 7px}
+footer{background:var(--azul);color:#fff;text-align:center;padding:30px 18px;margin-top:25px}
+footer p{margin:5px}
+.mensagem{padding:13px 16px;border-radius:9px;background:#E7F8F2;color:var(--verde);font-weight:700;margin-top:15px}
+.lista-simples{padding-left:20px;color:var(--texto);line-height:1.9}
+@media(max-width:600px){.cabecalho,.cabecalho-direita{justify-content:center;text-align:center;flex-wrap:wrap}nav a{margin:2px;padding:8px 10px;font-size:14px}main{padding:15px 12px 30px}.hero{padding:45px 18px}section{padding:22px 17px}}
+</style>
+</head>
+<body>
+
+<header><div class="cabecalho">
+<h2>Educa<span class="logo">Mundo</span></h2>
+<div class="cabecalho-direita"><p class="slogan">Educação gratuita para todos</p><a class="acao" href="index.html#cadastro">Conheça o projeto</a></div>
+</div></header>
+<nav aria-label="Menu principal">
+<a href="index.html">Início</a>
+<a href="cursos-educamundo.html">Cursos</a>
+<a href="materiais.html">Materiais Educativos</a>
+<a href="meus-estudos.html">Meus Estudos</a>
+<a href="sobre.html" aria-current="page">Sobre o Projeto</a>
+<a href="contato.html">Contato</a>
+</nav>
+
+<main>
+
+<section class="hero">
+<p class="linha-menta">SOBRE O EDUCAMUNDO</p>
+<h1>Aprender transforma. Oportunidades mudam vidas.</h1>
+<p>Uma iniciativa digital para tornar o conhecimento mais acessível e aproximar pessoas de novas oportunidades.</p>
+</section>
+<section>
+<h2 class="titulo-secao">Nossa proposta</h2>
+<p>O EducaMundo é uma plataforma educacional gratuita e inclusiva, pensada para reunir conteúdos de aprendizagem em um só lugar. A proposta é ajudar pessoas que encontram dificuldades para acessar cursos e materiais educativos pagos.</p>
+<p>Por meio de cursos, materiais de apoio e ferramentas de organização, queremos incentivar o aprendizado contínuo e o desenvolvimento de habilidades pessoais, acadêmicas e profissionais.</p>
+</section>
+<section>
+<h2 class="titulo-secao">Para quem estamos aqui</h2>
+<div class="grade">
+<article class="cartao"><span class="etiqueta">Educação básica</span><h3>Estudantes</h3><p>Alunos do ensino fundamental e médio que desejam revisar conteúdos e aprender novos assuntos.</p></article>
+<article class="cartao"><span class="etiqueta">Primeiras oportunidades</span><h3>Jovens</h3><p>Pessoas que estão se preparando para o primeiro emprego e querem desenvolver habilidades.</p></article>
+<article class="cartao"><span class="etiqueta">Novos caminhos</span><h3>Adultos</h3><p>Pessoas que desejam retomar os estudos, atualizar conhecimentos ou explorar uma nova área.</p></article>
+<article class="cartao"><span class="etiqueta">Acesso</span><h3>Todos que querem aprender</h3><p>Qualquer pessoa que procure recursos educativos gratuitos e acessíveis.</p></article>
+</div>
+</section>
+<section>
+<h2 class="titulo-secao">O que você encontra na plataforma</h2>
+<ul class="lista-simples">
+<li><strong>Cursos gratuitos:</strong> conteúdos organizados por áreas de aprendizagem.</li>
+<li><strong>Materiais educativos:</strong> resumos, guias e explicações para apoiar os estudos.</li>
+<li><strong>Meus Estudos:</strong> espaço para acompanhar o progresso e organizar metas pessoais.</li>
+<li><strong>Contato:</strong> canal para enviar dúvidas, sugestões e comentários sobre o projeto.</li>
+</ul>
+</section>
+<section style="border-left:5px solid #35C9A0">
+<h2 class="titulo-secao">Nosso compromisso</h2>
+<p>Acreditamos que o acesso ao conhecimento pode abrir caminhos. Por isso, buscamos apresentar os conteúdos de forma clara, organizada e acolhedora, respeitando diferentes ritmos e objetivos de aprendizagem.</p>
+<a class="acao" href="cursos-educamundo.html">Conhecer os cursos</a>
+</section>
+
+</main>
+<footer>
+<p><strong>EducaMundo — Educação para Todos</strong></p>
+<p>Aprender transforma. Oportunidades mudam vidas.</p>
+</footer>
+
+</body>
+</html>

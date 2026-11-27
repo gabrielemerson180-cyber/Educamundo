@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducaMundo - Cursos Gratuitos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+        :root {
+            --azul: #102D55;
+            --menta: #35C9A0;
+            --verde: #168C70;
+            --fundo: #F4F7FB;
+            --texto: #53657A;
+            --borda: #E0E7EF;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: var(--fundo);
+            color: var(--azul);
+            font-family: 'Nunito', sans-serif;
+        }
+        header {
+            background: #FFFFFF;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--borda);
+        }
+        .cabecalho {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        header h2 {
+            margin: 0;
+            color: var(--azul);
+            font: 700 26px 'Poppins', sans-serif;
+        }
+        .logo { color: var(--menta); }
+        .cabecalho-direita { display: flex; align-items: center; gap: 20px; }
+        .slogan { margin: 0; color: var(--texto); font-size: 15px; }
+        .btn-cabecalho {
+            border: 0;
+            border-radius: 999px;
+            padding: 11px 26px;
+            background: var(--menta);
+            color: var(--azul);
+            font: 700 15px 'Nunito', sans-serif;
+            cursor: pointer;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 10px;
+            text-align: center;
+            background: var(--azul);
+            box-shadow: 0 4px 14px rgba(16,45,85,.18);
+        }
+        nav a {
+            display: inline-block;
+            margin: 2px 4px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        nav a:hover { background: rgba(255,255,255,.12); }
+        nav a[aria-current="page"] { background: var(--menta); color: var(--azul); }
+        main { max-width: 1150px; margin: auto; padding: 28px 20px 45px; }
+        section, .painel-aula {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin: 24px 0;
+            box-shadow: 0 8px 24px rgba(16,45,85,.07);
+        }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+            padding: 62px 25px;
+            background: linear-gradient(135deg, #102D55, #1B4A7E);
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            right: -85px;
+            top: -115px;
+            border-radius: 50%;
+            background: rgba(53,201,160,.2);
+        }
+        .hero > * { position: relative; z-index: 1; }
+        .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); }
+        .hero p { max-width: 650px; margin: auto; color: #E8EFF7; font-size: 17px; line-height: 1.7; }
+        .hero .linha-menta { color: var(--menta); font-weight: 800; margin-bottom: 10px; }
+        .titulo-secao { margin: 0 0 8px; color: var(--verde); font-size: 25px; }
+        .introducao { color: var(--texto); margin-top: 0; line-height: 1.7; }
+        .barra-filtros {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 22px 0;
+        }
+        .barra-filtros input {
+            flex: 1 1 260px;
+            min-width: 0;
+            padding: 13px 16px;
+            border: 1px solid #B9C8D8;
+            border-radius: 9px;
+            font: inherit;
+        }
+        .barra-filtros input:focus, button:focus-visible, a:focus-visible {
+            outline: 3px solid rgba(53,201,160,.45);
+            outline-offset: 2px;
+        }
+        .filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filtro {
+            border: 1px solid #C9D5E2;
+            background: white;
+            color: var(--azul);
+            border-radius: 999px;
+            padding: 10px 16px;
+            font: 700 14px 'Nunito', sans-serif;
+            cursor: pointer;
+        }
+        .filtro.ativo, .filtro:hover { background: var(--menta); border-color: var(--menta); }
+        .grade-cursos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 18px;
+        }
+        .curso-card {
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            min-height: 245px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .curso-card:hover { transform: translateY(-4px); box-shadow: 0 9px 20px rgba(16,45,85,.1); }
+        .curso-card .categoria { color: var(--verde); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; }
+        .curso-card h3 { margin: 8px 0; font-size: 19px; }
+        .curso-card p { color: var(--texto); line-height: 1.55; margin: 0 0 15px; }
+        .detalhes-curso { display: flex; gap: 12px; flex-wrap: wrap; color: var(--texto); font-size: 13px; margin-top: auto; }
+        .acao {
+            display: inline-block;
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 17px;
+            background: var(--menta);
+            color: var(--azul);
+            font: 800 14px 'Nunito', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+        .acao:hover { background: #25B48D; }
+        .secao-aula { display: none; }
+        .secao-aula.visivel { display: block; }
+        .voltar-cursos {
+            border: 0;
+            background: transparent;
+            color: var(--verde);
+            font: 800 15px 'Nunito', sans-serif;
+            cursor: pointer;
+            padding: 0;
+            margin-bottom: 16px;
+        }
+        .cabecalho-curso {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--borda);
+            padding-bottom: 20px;
+        }
+        .cabecalho-curso h2 { margin: 0 0 8px; color: var(--azul); }
+        .cabecalho-curso p { color: var(--texto); margin: 0; }
+        .progresso { min-width: 190px; }
+        .progresso strong { display: block; margin-bottom: 8px; }
+        .trilho { height: 9px; background: #E7EDF3; border-radius: 20px; overflow: hidden; }
+        .preenchimento { height: 100%; width: 0; background: var(--menta); transition: width .25s ease; }
+        .estrutura-aula { display: grid; grid-template-columns: 265px 1fr; gap: 22px; margin-top: 22px; }
+        .lista-aulas { border: 1px solid var(--borda); border-radius: 12px; padding: 14px; align-self: start; }
+        .lista-aulas h3 { margin: 0 0 10px; font-size: 17px; }
+        .item-aula {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            border-radius: 8px;
+            padding: 11px;
+            margin: 5px 0;
+            color: var(--azul);
+            background: #F4F7FB;
+            font: 700 14px 'Nunito', sans-serif;
+            cursor: pointer;
+        }
+        .item-aula.ativo { background: #DDF7EE; box-shadow: inset 3px 0 var(--verde); }
+        .item-aula.concluida::after { content: "  ✓"; color: var(--verde); font-weight: 900; }
+        .conteudo-aula { border: 1px solid var(--borda); border-radius: 12px; padding: 24px; min-height: 360px; }
+        .conteudo-aula h3 { margin-top: 0; font-size: 23px; }
+        .conteudo-aula p, .conteudo-aula li { color: #40566F; line-height: 1.75; }
+        .exemplo {
+            padding: 16px 18px;
+            margin: 18px 0;
+            background: #F0FAF6;
+            border-left: 4px solid var(--menta);
+            border-radius: 8px;
+        }
+        .exemplo strong { color: var(--azul); }
+        .quiz { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--borda); }
+        .quiz label { display: block; padding: 9px 12px; margin: 7px 0; border: 1px solid var(--borda); border-radius: 8px; cursor: pointer; }
+        .quiz label:hover { background: #F4F7FB; }
+        .quiz input { accent-color: var(--verde); margin-right: 8px; }
+        .retorno-quiz { min-height: 24px; font-weight: 800; }
+        .navegacao-aula { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        .navegacao-aula button:disabled { opacity: .45; cursor: not-allowed; }
+        .vazio { color: var(--texto); padding: 20px; text-align: center; }
+        footer { background: var(--azul); color: white; text-align: center; padding: 30px 18px; margin-top: 25px; }
+        footer p { margin: 5px; }
+        @media (max-width: 760px) {
+            .estrutura-aula { grid-template-columns: 1fr; }
+            .lista-aulas { order: 1; }
+            .conteudo-aula { order: 2; }
+            section { padding: 22px 17px; }
+        }
+        @media (max-width: 600px) {
+            .cabecalho, .cabecalho-direita { justify-content: center; text-align: center; flex-wrap: wrap; }
+            nav a { margin: 2px; padding: 8px 10px; font-size: 14px; }
+            main { padding: 15px 12px 30px; }
+            .hero { padding: 45px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="cabecalho">
+            <h2>Educa<span class="logo">Mundo</span></h2>
+            <div class="cabecalho-direita">
+                <p class="slogan">Educação gratuita para todos</p>
+                <a class="acao" style="margin:0" href="index.html#cadastro">Cadastre-se</a>
+            </div>
+        </div>
+    </header>
+
+    <nav aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="cursos-educamundo.html" aria-current="page">Cursos</a>
+        <a href="materiais.html">Materiais Educativos</a>
+        <a href="meus-estudos.html">Meus Estudos</a>
+        <a href="sobre.html">Sobre o Projeto</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <p class="linha-menta">APRENDA NO SEU RITMO</p>
+            <h1>Explore nossos cursos gratuitos</h1>
+            <p>Explore diferentes assuntos, escolha um curso e estude por meio de explicações e atividades. Todo o conteúdo é gratuito e organizado para você aprender no seu ritmo.</p>
+        </section>
+
+        <section id="catalogo">
+            <h2 class="titulo-secao">Encontre seu próximo aprendizado</h2>
+            <p class="introducao">Escolha uma categoria para encontrar diferentes cursos e materiais de estudo. Cada curso possui aulas explicativas e atividades para praticar.</p>
+
+            <div class="barra-filtros">
+                <input type="search" id="pesquisaCursos" placeholder="Pesquisar curso..." aria-label="Pesquisar cursos">
+                <div class="filtros" id="filtros">
+                    <button class="filtro ativo" data-categoria="Todos">Todos</button>
+                    <button class="filtro" data-categoria="Matemática">Matemática</button>
+                    <button class="filtro" data-categoria="Idiomas">Idiomas</button>
+                    <button class="filtro" data-categoria="Tecnologia">Tecnologia</button>
+                    <button class="filtro" data-categoria="Profissões">Profissões</button>
+                </div>
+            </div>
+
+            <div class="grade-cursos" id="gradeCursos"></div>
+            <p class="vazio" id="semResultados" hidden>Nenhum curso encontrado. Tente outro termo.</p>
+        </section>
+
+        <section class="secao-aula" id="areaCurso" aria-live="polite">
+            <button class="voltar-cursos" id="voltarCursos">← Voltar para os cursos</button>
+            <div class="cabecalho-curso">
+                <div>
+                    <span class="categoria" id="categoriaAtual"></span>
+                    <h2 id="tituloCurso"></h2>
+                    <p id="descricaoCurso"></p>
+                </div>
+                <div class="progresso">
+                    <strong id="textoProgresso">0 de 0 aulas concluídas</strong>
+                    <div class="trilho"><div class="preenchimento" id="barraProgresso"></div></div>
+                </div>
+            </div>
+            <div class="estrutura-aula">
+                <aside class="lista-aulas">
+                    <h3>Conteúdo do curso</h3>
+                    <div id="listaAulas"></div>
+                </aside>
+                <article class="conteudo-aula">
+                    <div id="textoAula"></div>
+                    <div class="navegacao-aula">
+                        <button class="filtro" id="aulaAnterior">← Aula anterior</button>
+                        <button class="acao" id="concluirAula">Marcar como concluída</button>
+                        <button class="filtro" id="proximaAula">Próxima aula →</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>EducaMundo — Educação para Todos</strong></p>
+        <p>Aprender transforma. Oportunidades mudam vidas.</p>
+    </footer>
+
+    <script>
+        const cursos = [
+            {
+                id: "matematica-basica",
+                titulo: "Matemática básica",
+                categoria: "Matemática",
+                nivel: "Iniciante",
+                duracao: "3 aulas",
+                descricao: "Revise operações fundamentais e aprenda a resolver cálculos do dia a dia.",
+                aulas: [
+                    {
+                        titulo: "As quatro operações",
+                        texto: `
+                            <h3>As quatro operações matemáticas</h3>
+                            <p>As operações fundamentais são adição, subtração, multiplicação e divisão. Elas aparecem em situações simples, como calcular compras, dividir quantidades e organizar despesas.</p>
+                            <ul>
+                                <li><strong>Adição (+):</strong> juntar quantidades.</li>
+                                <li><strong>Subtração (−):</strong> descobrir a diferença ou retirar uma quantidade.</li>
+                                <li><strong>Multiplicação (×):</strong> somar parcelas iguais.</li>
+                                <li><strong>Divisão (÷):</strong> repartir em partes iguais.</li>
+                            </ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> se um caderno custa R$ 12 e você compra 3, faça 12 × 3 = 36. O total será R$ 36.</div>
+                            <p>Uma boa estratégia é identificar o que o problema pede antes de escolher a operação.</p>`,
+                        pergunta: "Você comprou 4 itens de R$ 5 cada. Quanto vai pagar?",
+                        opcoes: ["R$ 9", "R$ 20", "R$ 25"],
+                        correta: 1,
+                        explicacao: "Correto! 4 × 5 = 20."
+                    },
+                    {
+                        titulo: "Frações no cotidiano",
+                        texto: `
+                            <h3>Entendendo as frações</h3>
+                            <p>Uma fração representa uma ou mais partes de um todo dividido em partes iguais. Ela é escrita com dois números: numerador e denominador.</p>
+                            <ul>
+                                <li><strong>Numerador:</strong> indica quantas partes foram consideradas.</li>
+                                <li><strong>Denominador:</strong> indica em quantas partes iguais o todo foi dividido.</li>
+                            </ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> em 3/4, o todo foi dividido em quatro partes iguais e estamos considerando três delas.</div>
+                            <p>Frações aparecem em receitas, medidas, descontos e divisão de objetos.</p>`,
+                        pergunta: "Na fração 2/5, o número 5 representa:",
+                        opcoes: ["As partes consideradas", "O total de partes iguais", "O resultado da divisão"],
+                        correta: 1,
+                        explicacao: "Isso mesmo! O denominador mostra o total de partes iguais."
+                    },
+                    {
+                        titulo: "Porcentagem",
+                        texto: `
+                            <h3>O que é porcentagem?</h3>
+                            <p>Porcentagem é uma forma de representar uma parte de cada 100. O símbolo usado é %.</p>
+                            <p>Por exemplo, 25% significa 25 partes em cada 100, ou um quarto do total.</p>
+                            <div class="exemplo"><strong>Exemplo:</strong> uma mochila custa R$ 100 e recebe desconto de 10%. Dez por cento de 100 é 10. O novo preço será R$ 90.</div>
+                            <p>Para calcular 10% de um valor, você pode dividir esse valor por 10. Para outras porcentagens, transforme a porcentagem em fração de 100 ou número decimal.</p>`,
+                        pergunta: "Quanto é 20% de 50?",
+                        opcoes: ["5", "10", "20"],
+                        correta: 1,
+                        explicacao: "Correto! 20% de 50 é 0,20 × 50 = 10."
+                    }
+                ]
+            },
+            {
+                id: "ingles-iniciante",
+                titulo: "Inglês para iniciantes",
+                categoria: "Idiomas",
+                nivel: "Iniciante",
+                duracao: "3 aulas",
+                descricao: "Aprenda cumprimentos, apresentações e expressões úteis em inglês.",
+                aulas: [
+                    {
+                        titulo: "Cumprimentos",
+                        texto: `
+                            <h3>Primeiros cumprimentos em inglês</h3>
+                            <p>Os cumprimentos são usados para iniciar uma conversa. Veja algumas expressões comuns:</p>
+                            <ul><li><strong>Hello:</strong> Olá.</li><li><strong>Good morning:</strong> Bom dia.</li><li><strong>Good afternoon:</strong> Boa tarde.</li><li><strong>Good evening:</strong> Boa noite (ao chegar).</li><li><strong>Goodbye:</strong> Tchau.</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong><br>A: Hello! Good morning.<br>B: Good morning! How are you?</div>
+                            <p>Pratique falando as expressões em voz alta para se familiarizar com os sons.</p>`,
+                        pergunta: "Qual expressão significa “Bom dia”?",
+                        opcoes: ["Good night", "Good morning", "Goodbye"],
+                        correta: 1,
+                        explicacao: "Muito bem! Good morning significa Bom dia."
+                    },
+                    {
+                        titulo: "Apresentando-se",
+                        texto: `
+                            <h3>Como falar sobre você</h3>
+                            <p>Para dizer seu nome em inglês, você pode usar a frase <strong>My name is...</strong> (Meu nome é...).</p>
+                            <ul><li><strong>I am...</strong> Eu sou...</li><li><strong>I am from...</strong> Eu sou de...</li><li><strong>Nice to meet you.</strong> Prazer em conhecer você.</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> “Hello! My name is Ana. I am from Brazil.”</div>
+                            <p>Você também pode perguntar o nome de alguém com “What is your name?”.</p>`,
+                        pergunta: "Como se diz “Meu nome é Lucas” em inglês?",
+                        opcoes: ["My name is Lucas", "Your name Lucas", "I name Lucas"],
+                        correta: 0,
+                        explicacao: "Correto! My name is Lucas."
+                    },
+                    {
+                        titulo: "Números e idade",
+                        texto: `
+                            <h3>Números e idade</h3>
+                            <p>Aprender os números ajuda a informar idade, preços e quantidades.</p>
+                            <ul><li>One — um</li><li>Two — dois</li><li>Three — três</li><li>Four — quatro</li><li>Five — cinco</li><li>Ten — dez</li><li>Twenty — vinte</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> “I am eighteen years old.” significa “Eu tenho dezoito anos”.</div>
+                            <p>Em inglês, a idade é expressa com o verbo “to be” (ser/estar), e não com o verbo “ter”.</p>`,
+                        pergunta: "Qual é a tradução de “three”?",
+                        opcoes: ["Dois", "Três", "Quatro"],
+                        correta: 1,
+                        explicacao: "Isso mesmo! Three significa três."
+                    }
+                ]
+            },
+            {
+                id: "informatica-basica",
+                titulo: "Informática básica",
+                categoria: "Tecnologia",
+                nivel: "Iniciante",
+                duracao: "3 aulas",
+                descricao: "Conheça os componentes do computador, arquivos e cuidados básicos na internet.",
+                aulas: [
+                    {
+                        titulo: "Conhecendo o computador",
+                        texto: `
+                            <h3>O que é um computador?</h3>
+                            <p>O computador é um equipamento eletrônico que recebe dados, processa informações e apresenta resultados. Ele pode ser usado para estudar, trabalhar, comunicar-se e criar conteúdos.</p>
+                            <ul><li><strong>Monitor:</strong> exibe informações.</li><li><strong>Teclado:</strong> permite digitar.</li><li><strong>Mouse:</strong> ajuda a apontar e selecionar itens.</li><li><strong>Processador:</strong> executa instruções.</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> ao digitar um texto, o teclado envia os caracteres ao computador e o monitor mostra o que foi escrito.</div>`,
+                        pergunta: "Qual componente é usado principalmente para digitar?",
+                        opcoes: ["Monitor", "Teclado", "Caixa de som"],
+                        correta: 1,
+                        explicacao: "Correto! O teclado é usado para inserir textos e comandos."
+                    },
+                    {
+                        titulo: "Arquivos e pastas",
+                        texto: `
+                            <h3>Organizando arquivos e pastas</h3>
+                            <p>Arquivos armazenam informações, como textos, imagens, vídeos e planilhas. Pastas ajudam a organizar esses arquivos.</p>
+                            <ul><li>Dê nomes claros aos arquivos.</li><li>Separe documentos por assunto.</li><li>Evite salvar tudo em uma única pasta.</li><li>Mantenha cópias de segurança dos arquivos importantes.</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> uma pasta chamada “Faculdade” pode conter outras pastas, como “Programação”, “Banco de Dados” e “Anotações”.</div>`,
+                        pergunta: "Para que servem as pastas no computador?",
+                        opcoes: ["Organizar arquivos", "Aumentar o brilho", "Desligar a internet"],
+                        correta: 0,
+                        explicacao: "Isso mesmo! Pastas ajudam a manter os arquivos organizados."
+                    },
+                    {
+                        titulo: "Segurança na internet",
+                        texto: `
+                            <h3>Cuidados ao navegar na internet</h3>
+                            <p>A internet oferece muitas oportunidades, mas é importante adotar hábitos seguros.</p>
+                            <ul><li>Use senhas fortes e diferentes.</li><li>Não compartilhe códigos de acesso.</li><li>Desconfie de mensagens que pedem dados pessoais com urgência.</li><li>Confira o endereço dos sites antes de informar dados.</li><li>Mantenha programas e dispositivos atualizados.</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> se receber uma mensagem dizendo que ganhou um prêmio e pedindo sua senha, não informe seus dados. Procure o canal oficial da empresa.</div>`,
+                        pergunta: "O que fazer ao receber uma mensagem suspeita pedindo sua senha?",
+                        opcoes: ["Enviar a senha", "Ignorar e verificar por um canal oficial", "Repassar para todos"],
+                        correta: 1,
+                        explicacao: "Muito bem! Nunca compartilhe sua senha. Verifique a informação por canais oficiais."
+                    }
+                ]
+            },
+            {
+                id: "preparacao-emprego",
+                titulo: "Preparação para o primeiro emprego",
+                categoria: "Profissões",
+                nivel: "Iniciante",
+                duracao: "3 aulas",
+                descricao: "Prepare seu currículo, conheça entrevistas e desenvolva atitudes profissionais.",
+                aulas: [
+                    {
+                        titulo: "Montando seu currículo",
+                        texto: `
+                            <h3>Como montar um currículo</h3>
+                            <p>O currículo apresenta suas informações profissionais e acadêmicas. Mesmo sem experiência, você pode destacar sua formação, cursos, projetos, habilidades e atividades relevantes.</p>
+                            <ul><li>Use nome e formas de contato atualizadas.</li><li>Informe sua escolaridade.</li><li>Inclua cursos e conhecimentos relevantes.</li><li>Seja objetivo e revise a escrita.</li></ul>
+                            <div class="exemplo"><strong>Dica:</strong> se está buscando o primeiro emprego, uma seção “Objetivo” pode informar a área ou oportunidade desejada. Não invente experiências.</div>`,
+                        pergunta: "Quem ainda não tem experiência profissional pode incluir no currículo:",
+                        opcoes: ["Cursos e projetos", "Experiências inventadas", "Informações sem relação com a vaga"],
+                        correta: 0,
+                        explicacao: "Correto! Cursos, projetos e habilidades podem mostrar seu potencial."
+                    },
+                    {
+                        titulo: "Entrevista de emprego",
+                        texto: `
+                            <h3>Como se preparar para uma entrevista</h3>
+                            <p>A entrevista permite que a empresa conheça melhor o candidato. Preparação e sinceridade ajudam a transmitir confiança.</p>
+                            <ul><li>Pesquise sobre a empresa e a vaga.</li><li>Chegue no horário combinado.</li><li>Escute as perguntas com atenção.</li><li>Responda com clareza e honestidade.</li><li>Prepare exemplos de situações em que demonstrou responsabilidade ou iniciativa.</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> se perguntarem sobre seus pontos fortes, você pode mencionar organização, vontade de aprender ou facilidade para trabalhar em equipe, desde que sejam características verdadeiras.</div>`,
+                        pergunta: "Qual atitude é adequada durante uma entrevista?",
+                        opcoes: ["Inventar experiências", "Responder com sinceridade", "Interromper todas as perguntas"],
+                        correta: 1,
+                        explicacao: "Isso mesmo! A sinceridade e a clareza são importantes."
+                    },
+                    {
+                        titulo: "Postura profissional",
+                        texto: `
+                            <h3>Atitudes no ambiente de trabalho</h3>
+                            <p>Postura profissional envolve atitudes que contribuem para um ambiente respeitoso e produtivo.</p>
+                            <ul><li>Cumprir horários e combinar prazos realistas.</li><li>Tratar colegas e clientes com respeito.</li><li>Comunicar dificuldades com antecedência.</li><li>Ter disposição para aprender e receber orientações.</li><li>Cuidar das informações e dos materiais de trabalho.</li></ul>
+                            <div class="exemplo"><strong>Exemplo:</strong> se perceber que não conseguirá terminar uma tarefa no prazo, avise a pessoa responsável e explique a situação.</div>`,
+                        pergunta: "Uma boa postura profissional inclui:",
+                        opcoes: ["Desrespeitar colegas", "Esconder problemas", "Comunicar dificuldades com responsabilidade"],
+                        correta: 2,
+                        explicacao: "Correto! Comunicação responsável ajuda a equipe a encontrar soluções."
+                    }
+                ]
+            }
+        ];
+
+
+        // Novos cursos para ampliar as opções de estudo em todas as categorias.
+        function criarCursoExtra(id, titulo, categoria, descricao, assuntos) {
+            return {
+                id, titulo, categoria, nivel: "Iniciante", duracao: `${assuntos.length} aulas`, descricao,
+                aulas: assuntos.map((assunto, indice) => ({
+                    titulo: assunto.titulo,
+                    texto: `<h3>${assunto.titulo}</h3><p>${assunto.introducao}</p><ul>${assunto.pontos.map(ponto => `<li>${ponto}</li>`).join("")}</ul><div class="exemplo"><strong>Na prática:</strong> ${assunto.exemplo}</div><p>${assunto.dica || "Revise os conceitos e tente aplicar o que aprendeu em uma situação do dia a dia."}</p>`,
+                    pergunta: assunto.pergunta,
+                    opcoes: assunto.opcoes,
+                    correta: assunto.correta,
+                    explicacao: assunto.explicacao
+                }))
+            };
+        }
+
+        cursos.push(
+            criarCursoExtra("matematica-financeira", "Matemática financeira", "Matemática", "Aprenda a calcular descontos, juros e organizar melhor seu dinheiro.", [
+                { titulo: "Descontos e acréscimos", introducao: "Porcentagens ajudam a comparar preços e entender promoções. Para calcular uma porcentagem, transforme o valor percentual em número decimal e multiplique pelo preço.", pontos: ["10% corresponde a 0,10.", "Desconto é subtraído do preço original.", "Acréscimo é somado ao preço original."], exemplo: "Um produto de R$ 200 com 15% de desconto tem redução de R$ 30 e custa R$ 170.", pergunta: "Quanto é 10% de R$ 80?", opcoes: ["R$ 8", "R$ 10", "R$ 18"], correta: 0, explicacao: "Isso mesmo! 0,10 × 80 = R$ 8." },
+                { titulo: "Juros simples", introducao: "Juros são valores cobrados ou recebidos pelo uso de um dinheiro durante determinado período. Nos juros simples, o cálculo é feito sempre sobre o valor inicial.", pontos: ["Capital é o valor inicial.", "Taxa é o percentual aplicado.", "Tempo indica por quanto período o dinheiro fica aplicado ou emprestado."], exemplo: "R$ 100 a 2% ao mês gera R$ 2 de juros simples por mês.", pergunta: "Qual é o juro de 2% sobre R$ 100 em um mês?", opcoes: ["R$ 1", "R$ 2", "R$ 20"], correta: 1, explicacao: "Correto! 2% de R$ 100 é R$ 2." },
+                { titulo: "Planejamento de orçamento", introducao: "Um orçamento registra quanto dinheiro entra e quanto sai. Ele ajuda a tomar decisões e evitar gastos maiores que a renda.", pontos: ["Anote todas as receitas.", "Registre despesas fixas e variáveis.", "Compare gastos e receitas antes de assumir uma dívida."], exemplo: "Se entram R$ 1.000 e as despesas somam R$ 850, sobram R$ 150.", pergunta: "Se a renda é R$ 900 e os gastos são R$ 700, quanto sobra?", opcoes: ["R$ 100", "R$ 200", "R$ 300"], correta: 1, explicacao: "Isso! 900 − 700 = R$ 200." }
+            ]),
+            criarCursoExtra("geometria-basica", "Geometria básica", "Matemática", "Conheça formas geométricas, perímetros e áreas em exemplos práticos.", [
+                { titulo: "Formas geométricas", introducao: "As figuras planas possuem duas dimensões: comprimento e largura. Cada forma tem características próprias.", pontos: ["Triângulo tem três lados.", "Quadrilátero tem quatro lados.", "Círculo é uma região delimitada por uma circunferência."], exemplo: "Uma placa triangular possui três lados e três vértices.", pergunta: "Quantos lados tem um pentágono?", opcoes: ["Quatro", "Cinco", "Seis"], correta: 1, explicacao: "Correto! O prefixo penta indica cinco." },
+                { titulo: "Perímetro", introducao: "Perímetro é a medida do contorno de uma figura. Para encontrá-lo, somamos as medidas de todos os lados.", pontos: ["Use a mesma unidade em todos os lados.", "Some os comprimentos.", "O resultado representa o contorno total."], exemplo: "Um retângulo com lados de 5 m e 3 m tem perímetro 5 + 3 + 5 + 3 = 16 m.", pergunta: "Um quadrado tem lados de 4 cm. Qual é seu perímetro?", opcoes: ["8 cm", "12 cm", "16 cm"], correta: 2, explicacao: "Isso mesmo! 4 × 4 = 16 cm." },
+                { titulo: "Área de retângulos", introducao: "Área mede a superfície ocupada por uma figura. No retângulo, multiplicamos a base pela altura.", pontos: ["Base é um dos lados de referência.", "Altura é a medida perpendicular à base.", "A unidade de área é escrita ao quadrado, como cm² ou m²."], exemplo: "Um piso de 4 m por 3 m possui área de 12 m².", pergunta: "Qual é a área de um retângulo de 6 cm por 2 cm?", opcoes: ["8 cm²", "12 cm²", "16 cm²"], correta: 1, explicacao: "Correto! 6 × 2 = 12 cm²." }
+            ]),
+            criarCursoExtra("equacoes-primeiro-grau", "Equações do primeiro grau", "Matemática", "Entenda como encontrar o valor desconhecido em equações simples.", [
+                { titulo: "O que é uma equação?", introducao: "Equação é uma igualdade que apresenta um ou mais valores desconhecidos, geralmente representados por letras.", pontos: ["A incógnita é o valor que queremos descobrir.", "O sinal de igualdade separa os dois membros.", "Uma solução torna a igualdade verdadeira."], exemplo: "Em x + 3 = 8, o valor de x é 5.", pergunta: "Na equação x + 2 = 7, quanto vale x?", opcoes: ["4", "5", "9"], correta: 1, explicacao: "Isso! 5 + 2 = 7." },
+                { titulo: "Isolando a incógnita", introducao: "Para resolver uma equação, realizamos operações equivalentes nos dois lados da igualdade até deixar a incógnita sozinha.", pontos: ["Se somamos em um lado, devemos somar no outro.", "Podemos subtrair o mesmo valor dos dois lados.", "O objetivo é manter a igualdade equilibrada."], exemplo: "Em x − 4 = 6, somamos 4 nos dois lados: x = 10.", pergunta: "Resolva x − 3 = 9.", opcoes: ["6", "12", "27"], correta: 1, explicacao: "Correto! x = 9 + 3 = 12." },
+                { titulo: "Conferindo o resultado", introducao: "Depois de encontrar a incógnita, substitua o valor na equação original para verificar se a igualdade é verdadeira.", pontos: ["Substitua a letra pelo valor encontrado.", "Calcule os dois lados.", "Se os resultados forem iguais, a solução está correta."], exemplo: "Para 2x = 14, encontramos x = 7. Conferindo: 2 × 7 = 14.", pergunta: "Se x = 4, a igualdade 3x = 12 é verdadeira?", opcoes: ["Sim", "Não", "Só se x = 3"], correta: 0, explicacao: "Sim! 3 × 4 = 12." }
+            ]),
+            criarCursoExtra("espanhol-iniciante", "Espanhol para iniciantes", "Idiomas", "Aprenda expressões básicas para cumprimentar e conversar em espanhol.", [
+                { titulo: "Saudações em espanhol", introducao: "Saudações são expressões usadas para iniciar e encerrar conversas. Muitas palavras são parecidas com o português, mas a pronúncia muda.", pontos: ["Hola: olá.", "Buenos días: bom dia.", "Buenas tardes: boa tarde.", "Hasta luego: até logo."], exemplo: "Hola, buenos días. ¿Cómo estás? — Olá, bom dia. Como você está?", pergunta: "O que significa 'buenos días'?", opcoes: ["Boa noite", "Bom dia", "Até logo"], correta: 1, explicacao: "Muito bem! Buenos días significa bom dia." },
+                { titulo: "Números e apresentações", introducao: "Saber números e dizer seu nome ajuda em apresentações, compras e situações cotidianas.", pontos: ["Uno: um; dos: dois; tres: três.", "Me llamo...: Meu nome é...", "Soy de Brasil: Sou do Brasil."], exemplo: "Me llamo Pedro y soy de Brasil.", pergunta: "Como se diz 'Meu nome é Ana'?", opcoes: ["Me llamo Ana", "Buenos días Ana", "Hasta Ana"], correta: 0, explicacao: "Correto! Me llamo Ana significa Meu nome é Ana." },
+                { titulo: "Frases do cotidiano", introducao: "Algumas frases simples ajudam a pedir informações e demonstrar educação durante uma conversa.", pontos: ["Por favor: por favor.", "Gracias: obrigado(a).", "¿Dónde está?: Onde fica?", "No entiendo: Não entendo."], exemplo: "¿Dónde está la biblioteca, por favor? — Onde fica a biblioteca, por favor?", pergunta: "Qual palavra significa 'obrigado(a)'?", opcoes: ["Gracias", "Perdón", "Hola"], correta: 0, explicacao: "Isso mesmo! Gracias significa obrigado ou obrigada." }
+            ]),
+            criarCursoExtra("ingles-vocabulario", "Vocabulário em inglês", "Idiomas", "Amplie seu vocabulário com palavras usadas em casa, na escola e no trabalho.", [
+                { titulo: "Objetos e lugares", introducao: "Aprender nomes de objetos e lugares ajuda a compreender placas, textos e conversas simples.", pontos: ["Book: livro.", "School: escola.", "House: casa.", "Computer: computador."], exemplo: "I have a book. — Eu tenho um livro.", pergunta: "O que significa 'school'?", opcoes: ["Casa", "Escola", "Livro"], correta: 1, explicacao: "Correto! School significa escola." },
+                { titulo: "Dias e horários", introducao: "Dias da semana e expressões de tempo aparecem em agendas, compromissos e horários.", pontos: ["Monday: segunda-feira.", "Wednesday: quarta-feira.", "Friday: sexta-feira.", "Today: hoje; tomorrow: amanhã."], exemplo: "My class is on Monday. — Minha aula é na segunda-feira.", pergunta: "Qual dia significa Friday?", opcoes: ["Quarta-feira", "Sexta-feira", "Domingo"], correta: 1, explicacao: "Muito bem! Friday é sexta-feira." },
+                { titulo: "Cores e descrições", introducao: "Adjetivos ajudam a descrever objetos, pessoas e lugares. Em inglês, a cor geralmente vem antes do substantivo.", pontos: ["Blue: azul.", "Green: verde.", "Red: vermelho.", "Big: grande; small: pequeno."], exemplo: "A blue car. — Um carro azul.", pergunta: "Qual é a tradução de green?", opcoes: ["Vermelho", "Azul", "Verde"], correta: 2, explicacao: "Isso! Green significa verde." }
+            ]),
+            criarCursoExtra("gramatica-ingles", "Gramática essencial do inglês", "Idiomas", "Conheça estruturas simples para formar frases em inglês.", [
+                { titulo: "Pronomes pessoais", introducao: "Pronomes pessoais indicam quem pratica ou recebe a ação na frase.", pontos: ["I: eu; you: você.", "He: ele; she: ela.", "We: nós; they: eles ou elas."], exemplo: "She is a student. — Ela é estudante.", pergunta: "Qual pronome significa 'nós'?", opcoes: ["They", "We", "He"], correta: 1, explicacao: "Correto! We significa nós." },
+                { titulo: "Verbo to be", introducao: "O verbo to be pode significar ser ou estar. Suas formas mais comuns no presente são am, is e are.", pontos: ["I am: eu sou/estou.", "He, she, it is: ele, ela ou isso é/está.", "You, we, they are: você, nós ou eles são/estão."], exemplo: "They are happy. — Eles estão felizes.", pergunta: "Complete: 'I ___ a student'.", opcoes: ["are", "is", "am"], correta: 2, explicacao: "Isso mesmo! Com I usamos am." },
+                { titulo: "Formando perguntas", introducao: "Perguntas simples podem começar com palavras como what (o que), where (onde) e when (quando). O verbo auxiliar também é importante.", pontos: ["What is your name?: Qual é seu nome?", "Where do you live?: Onde você mora?", "When is the class?: Quando é a aula?"], exemplo: "Where do you study? — Onde você estuda?", pergunta: "Qual palavra usamos para perguntar 'onde'?", opcoes: ["Where", "When", "Who"], correta: 0, explicacao: "Correto! Where significa onde." }
+            ]),
+            criarCursoExtra("logica-programacao", "Lógica de programação", "Tecnologia", "Dê os primeiros passos no raciocínio lógico e na criação de algoritmos.", [
+                { titulo: "O que é um algoritmo?", introducao: "Algoritmo é uma sequência organizada de passos para resolver um problema ou realizar uma tarefa.", pontos: ["Deve ter objetivo definido.", "As instruções precisam estar em uma ordem compreensível.", "Pode ser representado por texto, fluxograma ou código."], exemplo: "Uma receita é um algoritmo: separar ingredientes, misturar e levar ao forno.", pergunta: "O que melhor descreve um algoritmo?", opcoes: ["Uma sequência de passos", "Uma peça do computador", "Um tipo de monitor"], correta: 0, explicacao: "Isso! Um algoritmo organiza passos para resolver uma tarefa." },
+                { titulo: "Variáveis e dados", introducao: "Variáveis são espaços identificados por nomes que armazenam informações usadas pelo programa.", pontos: ["Inteiro representa números sem parte decimal.", "Real pode representar números com casas decimais.", "Texto armazena caracteres e palavras."], exemplo: "Uma variável idade pode guardar o número 18.", pergunta: "Qual tipo é adequado para guardar um nome?", opcoes: ["Texto", "Inteiro", "Booleano"], correta: 0, explicacao: "Correto! Nomes são armazenados como texto." },
+                { titulo: "Decisões e condições", introducao: "Estruturas condicionais permitem que o programa escolha caminhos diferentes conforme uma condição.", pontos: ["A condição é avaliada como verdadeira ou falsa.", "Se for verdadeira, um bloco pode ser executado.", "Caso contrário, outro caminho pode ser seguido."], exemplo: "Se a nota for maior ou igual a 7, mostrar 'Aprovado'; caso contrário, mostrar 'Estudar mais'.", pergunta: "Uma condição normalmente resulta em:", opcoes: ["Verdadeiro ou falso", "Uma imagem", "Um endereço"], correta: 0, explicacao: "Muito bem! A condição é avaliada como verdadeira ou falsa." }
+            ]),
+            criarCursoExtra("html-css-iniciante", "Criação de páginas com HTML e CSS", "Tecnologia", "Entenda como estruturar e personalizar páginas para a internet.", [
+                { titulo: "Estrutura HTML", introducao: "HTML organiza o conteúdo de uma página usando elementos chamados tags. Ele define títulos, parágrafos, imagens, links e outras partes.", pontos: [" h1 representa um título principal.", "p representa um parágrafo.", "a cria um link para outro endereço."], exemplo: "A tag <p>Texto da página</p> cria um parágrafo.", pergunta: "Qual tag representa um parágrafo?", opcoes: ["<h1>", "<p>", "<img>"], correta: 1, explicacao: "Correto! A tag p é usada para parágrafos." },
+                { titulo: "Estilização com CSS", introducao: "CSS controla a aparência dos elementos HTML, como cores, fontes, espaçamentos e organização do layout.", pontos: ["color altera a cor do texto.", "background-color define a cor de fundo.", "font-size controla o tamanho da fonte."], exemplo: "p { color: blue; } deixa o texto dos parágrafos azul.", pergunta: "Qual propriedade muda a cor do texto?", opcoes: ["color", "padding", "margin"], correta: 0, explicacao: "Isso! color define a cor do texto." },
+                { titulo: "Links e imagens", introducao: "Links permitem navegar entre páginas. Imagens acrescentam conteúdo visual e devem ter uma descrição alternativa quando necessário.", pontos: ["href indica o destino de um link.", "src indica o caminho de uma imagem.", "alt descreve a imagem para leitores de tela e quando ela não carrega."], exemplo: "<a href='cursos-educamundo.html'>Ver cursos</a> cria um link para a página de cursos.", pergunta: "Qual atributo indica o destino de um link?", opcoes: ["src", "href", "alt"], correta: 1, explicacao: "Correto! href informa o destino do link." }
+            ]),
+            criarCursoExtra("seguranca-digital", "Segurança na internet", "Tecnologia", "Aprenda cuidados básicos para proteger contas, dispositivos e informações pessoais.", [
+                { titulo: "Senhas seguras", introducao: "Senhas fortes dificultam o acesso indevido às suas contas. Evite combinações previsíveis e não reutilize a mesma senha em todos os serviços.", pontos: ["Prefira senhas longas e únicas.", "Não compartilhe senhas por mensagem.", "Use um gerenciador de senhas quando possível."], exemplo: "Uma frase-senha longa e exclusiva é mais difícil de adivinhar do que '123456'.", pergunta: "Qual prática é mais segura?", opcoes: ["Repetir a mesma senha", "Usar senha única e longa", "Compartilhar a senha"], correta: 1, explicacao: "Isso! Senhas únicas e longas aumentam a proteção." },
+                { titulo: "Golpes e mensagens falsas", introducao: "Golpes digitais tentam enganar pessoas para obter dinheiro, senhas ou dados. Desconfie de mensagens urgentes e ofertas boas demais para ser verdade.", pontos: ["Confira o endereço do site antes de entrar.", "Não abra anexos inesperados.", "Confirme pedidos de dinheiro por outro canal."], exemplo: "Uma mensagem dizendo que sua conta será bloqueada e pedindo sua senha pode ser uma tentativa de golpe.", pergunta: "O que fazer ao receber um link suspeito?", opcoes: ["Clicar imediatamente", "Enviar seus dados", "Verificar a origem antes de abrir"], correta: 2, explicacao: "Correto! Verifique a origem e não informe dados em páginas suspeitas." },
+                { titulo: "Privacidade e dados pessoais", introducao: "Dados pessoais são informações que identificam ou podem identificar alguém. Compartilhe somente o necessário e revise as permissões dos aplicativos.", pontos: ["Evite publicar documentos e endereço.", "Confira as permissões solicitadas por aplicativos.", "Ative autenticação em duas etapas quando disponível."], exemplo: "Um aplicativo de lanterna não precisa acessar seus contatos para cumprir sua função básica.", pergunta: "Qual atitude ajuda a proteger sua privacidade?", opcoes: ["Compartilhar documentos publicamente", "Revisar permissões dos aplicativos", "Usar qualquer link recebido"], correta: 1, explicacao: "Muito bem! Revisar permissões reduz o compartilhamento desnecessário." }
+            ]),
+            criarCursoExtra("educacao-financeira", "Educação financeira pessoal", "Profissões", "Organize metas, despesas e escolhas financeiras para o dia a dia.", [
+                { titulo: "Necessidades e desejos", introducao: "Distinguir necessidades de desejos ajuda a decidir como usar o dinheiro. Necessidades são essenciais; desejos podem ser adiados.", pontos: ["Moradia e alimentação são necessidades básicas.", "Compras por impulso podem comprometer o orçamento.", "Priorize despesas essenciais antes de gastos opcionais."], exemplo: "Antes de comprar um acessório, verifique se as contas essenciais do mês estão cobertas.", pergunta: "Qual item costuma ser uma necessidade básica?", opcoes: ["Alimentação", "Um jogo novo", "Um acessório de moda"], correta: 0, explicacao: "Correto! Alimentação é uma necessidade básica." },
+                { titulo: "Metas e reserva", introducao: "Metas financeiras dão direção ao planejamento. Uma reserva pode ajudar em despesas inesperadas, como consertos ou emergências.", pontos: ["Defina um objetivo e um prazo.", "Guarde uma quantia possível com regularidade.", "Evite usar a reserva para compras não planejadas."], exemplo: "Guardar R$ 30 por mês durante 6 meses resulta em R$ 180, sem considerar rendimentos.", pergunta: "Guardar dinheiro regularmente ajuda a:", opcoes: ["Aumentar gastos por impulso", "Construir uma reserva", "Eliminar todas as despesas"], correta: 1, explicacao: "Isso! A regularidade ajuda a formar uma reserva." },
+                { titulo: "Consumo consciente", introducao: "Consumir conscientemente significa avaliar preço, qualidade, necessidade e impacto antes de comprar.", pontos: ["Compare preços e condições.", "Leia informações sobre garantia e troca.", "Evite compras motivadas apenas pela pressa."], exemplo: "Comparar o preço por unidade pode mostrar qual embalagem oferece melhor custo-benefício.", pergunta: "Antes de comprar, é importante:", opcoes: ["Comparar opções e avaliar a necessidade", "Escolher sempre o mais caro", "Ignorar as condições"], correta: 0, explicacao: "Correto! Comparar opções ajuda a fazer escolhas melhores." }
+            ]),
+            criarCursoExtra("empreendedorismo", "Noções de empreendedorismo", "Profissões", "Conheça ideias iniciais para planejar um pequeno negócio ou projeto.", [
+                { titulo: "Identificando oportunidades", introducao: "Uma oportunidade pode surgir quando identificamos uma necessidade das pessoas e pensamos em uma solução útil.", pontos: ["Observe problemas do cotidiano.", "Converse com possíveis clientes.", "Avalie se a solução é viável."], exemplo: "Perceber que moradores precisam de entrega de pequenos produtos pode inspirar um serviço local.", pergunta: "O primeiro passo para avaliar uma ideia é:", opcoes: ["Ignorar o público", "Entender uma necessidade real", "Gastar todo o dinheiro"], correta: 1, explicacao: "Isso! Entender a necessidade ajuda a avaliar a ideia." },
+                { titulo: "Público e proposta de valor", introducao: "Público-alvo é o grupo de pessoas que pode se interessar por uma solução. Proposta de valor explica o benefício oferecido.", pontos: ["Defina quem pode usar o produto ou serviço.", "Identifique o problema que será resolvido.", "Explique o diferencial de forma clara."], exemplo: "Uma papelaria perto de uma escola pode oferecer kits de material organizados para estudantes.", pergunta: "Público-alvo representa:", opcoes: ["O grupo de possíveis clientes", "A lista de fornecedores", "O nome do produto"], correta: 0, explicacao: "Correto! Público-alvo é o grupo que pode se interessar pela oferta." },
+                { titulo: "Planejamento inicial", introducao: "Planejar ajuda a organizar recursos, custos, tarefas e objetivos antes de iniciar uma atividade.", pontos: ["Liste materiais e custos.", "Defina tarefas e prazos.", "Acompanhe resultados e faça ajustes."], exemplo: "Antes de vender bolos, calcule ingredientes, embalagens, tempo de preparo e preço de venda.", pergunta: "Por que calcular os custos é importante?", opcoes: ["Para ignorar o preço", "Para entender quanto é necessário gastar", "Para evitar planejar"], correta: 1, explicacao: "Muito bem! Conhecer os custos ajuda a definir preços e planejar." }
+            ]),
+            criarCursoExtra("comunicacao-trabalho", "Comunicação no ambiente de trabalho", "Profissões", "Desenvolva habilidades de comunicação, colaboração e convivência profissional.", [
+                { titulo: "Comunicação clara", introducao: "Comunicar-se bem envolve transmitir informações de maneira objetiva, respeitosa e adequada à situação.", pontos: ["Organize a ideia antes de falar ou escrever.", "Use linguagem respeitosa.", "Confirme se a mensagem foi compreendida."], exemplo: "Em vez de dizer 'não deu', explique qual dificuldade ocorreu e quando poderá concluir a tarefa.", pergunta: "Uma comunicação clara deve ser:", opcoes: ["Objetiva e respeitosa", "Confusa e agressiva", "Sempre incompleta"], correta: 0, explicacao: "Correto! Clareza e respeito facilitam o entendimento." },
+                { titulo: "Trabalho em equipe", introducao: "Trabalhar em equipe significa colaborar para alcançar um objetivo comum, respeitando responsabilidades e opiniões diferentes.", pontos: ["Escute as contribuições dos colegas.", "Divida tarefas de forma combinada.", "Compartilhe informações importantes."], exemplo: "Em um trabalho em grupo, cada pessoa assume uma parte e todos acompanham o andamento.", pergunta: "Qual atitude fortalece o trabalho em equipe?", opcoes: ["Esconder informações", "Ouvir e colaborar", "Ignorar os combinados"], correta: 1, explicacao: "Isso! Ouvir e colaborar fortalece a equipe." },
+                { titulo: "Feedback e resolução de conflitos", introducao: "Feedback é uma devolutiva sobre uma atividade ou comportamento. Quando é respeitoso e específico, pode ajudar no desenvolvimento.", pontos: ["Fale sobre a situação, não ataque a pessoa.", "Apresente exemplos concretos.", "Escute a outra parte e busque soluções."], exemplo: "Dizer 'o relatório ficou sem as fontes; podemos incluí-las juntos?' é mais construtivo que fazer uma crítica ofensiva.", pergunta: "Um bom feedback deve ser:", opcoes: ["Ofensivo", "Específico e respeitoso", "Vago e humilhante"], correta: 1, explicacao: "Muito bem! Feedback respeitoso ajuda a melhorar o trabalho." }
+            ])
+        );
+
+        const chaveProgresso = "educamundo-progresso-cursos-v1";
+        let progresso = JSON.parse(localStorage.getItem(chaveProgresso) || "{}");
+        let cursoAtual = null;
+        let aulaAtual = 0;
+        let categoriaSelecionada = "Todos";
+
+        const gradeCursos = document.getElementById("gradeCursos");
+        const pesquisaCursos = document.getElementById("pesquisaCursos");
+        const areaCurso = document.getElementById("areaCurso");
+
+        function salvarProgresso() {
+            localStorage.setItem(chaveProgresso, JSON.stringify(progresso));
+        }
+
+        function aulasConcluidas(id) {
+            return progresso[id] || [];
+        }
+
+        function renderizarCursos() {
+            const termo = pesquisaCursos.value.trim().toLocaleLowerCase("pt-BR");
+            const filtrados = cursos.filter(curso => {
+                const combinaCategoria = categoriaSelecionada === "Todos" || curso.categoria === categoriaSelecionada;
+                const combinaTexto = (curso.titulo + " " + curso.descricao + " " + curso.categoria).toLocaleLowerCase("pt-BR").includes(termo);
+                return combinaCategoria && combinaTexto;
+            });
+
+            gradeCursos.innerHTML = filtrados.map(curso => {
+                const concluidas = aulasConcluidas(curso.id).length;
+                return `
+                    <article class="curso-card">
+                        <span class="categoria">${curso.categoria}</span>
+                        <h3>${curso.titulo}</h3>
+                        <p>${curso.descricao}</p>
+                        <div class="detalhes-curso">
+                            <span>${curso.nivel}</span>
+                            <span>${curso.duracao}</span>
+                            <span>${concluidas}/${curso.aulas.length} concluídas</span>
+                        </div>
+                        <button class="acao" onclick="abrirCurso('${curso.id}')">Ver conteúdo do curso</button>
+                    </article>`;
+            }).join("");
+
+            document.getElementById("semResultados").hidden = filtrados.length > 0;
+        }
+
+        function abrirCurso(id) {
+            cursoAtual = cursos.find(curso => curso.id === id);
+            aulaAtual = 0;
+            document.getElementById("catalogo").style.display = "none";
+            areaCurso.classList.add("visivel");
+            document.getElementById("categoriaAtual").textContent = cursoAtual.categoria;
+            document.getElementById("tituloCurso").textContent = cursoAtual.titulo;
+            document.getElementById("descricaoCurso").textContent = cursoAtual.descricao;
+            renderizarListaAulas();
+            mostrarAula();
+            areaCurso.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function renderizarListaAulas() {
+            const concluidas = aulasConcluidas(cursoAtual.id);
+            document.getElementById("listaAulas").innerHTML = cursoAtual.aulas.map((aula, indice) => `
+                <button class="item-aula ${indice === aulaAtual ? "ativo" : ""} ${concluidas.includes(indice) ? "concluida" : ""}" onclick="selecionarAula(${indice})">
+                    ${indice + 1}. ${aula.titulo}
+                </button>`).join("");
+            atualizarProgresso();
+        }
+
+        function atualizarProgresso() {
+            const concluidas = aulasConcluidas(cursoAtual.id).length;
+            const total = cursoAtual.aulas.length;
+            document.getElementById("textoProgresso").textContent = `${concluidas} de ${total} aulas concluídas`;
+            document.getElementById("barraProgresso").style.width = `${(concluidas / total) * 100}%`;
+        }
+
+        function mostrarAula() {
+            const aula = cursoAtual.aulas[aulaAtual];
+            const concluidas = aulasConcluidas(cursoAtual.id);
+            const jaConcluida = concluidas.includes(aulaAtual);
+
+            document.getElementById("textoAula").innerHTML = `
+                <div>${aula.texto}</div>
+                <div class="quiz">
+                    <h3>Vamos praticar?</h3>
+                    <p><strong>${aula.pergunta}</strong></p>
+                    <form id="formQuiz">
+                        ${aula.opcoes.map((opcao, indice) => `
+                            <label><input type="radio" name="resposta" value="${indice}" required> ${opcao}</label>
+                        `).join("")}
+                        <button class="acao" type="submit">Conferir resposta</button>
+                    </form>
+                    <p class="retorno-quiz" id="retornoQuiz" aria-live="polite"></p>
+                </div>`;
+
+            document.getElementById("formQuiz").addEventListener("submit", function(event) {
+                event.preventDefault();
+                const selecionada = Number(new FormData(event.currentTarget).get("resposta"));
+                const retorno = document.getElementById("retornoQuiz");
+                if (selecionada === aula.correta) {
+                    retorno.textContent = aula.explicacao;
+                    retorno.style.color = "#168C70";
+                } else {
+                    retorno.textContent = "Ainda não foi dessa vez. Revise a explicação e tente novamente.";
+                    retorno.style.color = "#B03A2E";
+                }
+            });
+
+            const botaoConcluir = document.getElementById("concluirAula");
+            botaoConcluir.textContent = jaConcluida ? "Aula concluída ✓" : "Marcar como concluída";
+            botaoConcluir.disabled = jaConcluida;
+            document.getElementById("aulaAnterior").disabled = aulaAtual === 0;
+            document.getElementById("proximaAula").disabled = aulaAtual === cursoAtual.aulas.length - 1;
+            renderizarListaAulas();
+        }
+
+        function selecionarAula(indice) {
+            aulaAtual = indice;
+            mostrarAula();
+        }
+
+        document.getElementById("concluirAula").addEventListener("click", function() {
+            const concluidas = aulasConcluidas(cursoAtual.id);
+            if (!concluidas.includes(aulaAtual)) {
+                concluidas.push(aulaAtual);
+                progresso[cursoAtual.id] = concluidas;
+                salvarProgresso();
+                renderizarListaAulas();
+                mostrarAula();
+            }
+        });
+
+        document.getElementById("aulaAnterior").addEventListener("click", function() {
+            if (aulaAtual > 0) selecionarAula(aulaAtual - 1);
+        });
+
+        document.getElementById("proximaAula").addEventListener("click", function() {
+            if (aulaAtual < cursoAtual.aulas.length - 1) selecionarAula(aulaAtual + 1);
+        });
+
+        document.getElementById("voltarCursos").addEventListener("click", function() {
+            areaCurso.classList.remove("visivel");
+            document.getElementById("catalogo").style.display = "block";
+            renderizarCursos();
+            document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        });
+
+        pesquisaCursos.addEventListener("input", renderizarCursos);
+
+        document.getElementById("filtros").addEventListener("click", function(event) {
+            const botao = event.target.closest("button[data-categoria]");
+            if (!botao) return;
+            categoriaSelecionada = botao.dataset.categoria;
+            document.querySelectorAll(".filtro[data-categoria]").forEach(item => item.classList.toggle("ativo", item === botao));
+            renderizarCursos();
+        });
+
+        renderizarCursos();
+    </script>
+</body>
+</html>

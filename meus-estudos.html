@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EducaMundo - Meus Estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--azul:#102D55;--menta:#35C9A0;--verde:#168C70;--fundo:#F4F7FB;--texto:#53657A;--borda:#E0E7EF}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--azul);font-family:'Nunito',sans-serif}
+header{background:#fff;padding:14px 20px;border-bottom:1px solid var(--borda)}
+.cabecalho{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+header h2{margin:0;color:var(--azul);font:700 26px 'Poppins',sans-serif}
+.logo{color:var(--menta)}
+.cabecalho-direita{display:flex;align-items:center;gap:20px}
+.slogan{margin:0;color:var(--texto);font-size:15px}
+nav{position:sticky;top:0;z-index:10;padding:10px;text-align:center;background:var(--azul);box-shadow:0 4px 14px rgba(16,45,85,.18)}
+nav a{display:inline-block;margin:2px 4px;padding:8px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current="page"]{background:var(--menta);color:var(--azul)}
+main{max-width:1150px;margin:auto;padding:28px 20px 45px}
+section{background:#fff;border-radius:18px;padding:30px;margin:24px 0;box-shadow:0 8px 24px rgba(16,45,85,.07)}
+h1,h2,h3{font-family:'Poppins',sans-serif}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:58px 25px;background:linear-gradient(135deg,#102D55,#1B4A7E)}
+.hero:after{content:"";position:absolute;width:250px;height:250px;right:-85px;top:-115px;border-radius:50%;background:rgba(53,201,160,.2)}
+.hero>*{position:relative;z-index:1}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px)}
+.hero p{max-width:700px;margin:auto;color:#E8EFF7;font-size:17px;line-height:1.7}
+.linha-menta{color:var(--menta)!important;font-weight:800;margin-bottom:10px!important}
+.titulo-secao{margin:0 0 8px;color:var(--verde);font-size:25px}
+.introducao{color:var(--texto);margin-top:0;line-height:1.7}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.cartao{border:1px solid var(--borda);border-radius:14px;padding:22px;background:#fff;transition:transform .2s,box-shadow .2s}
+.cartao:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(16,45,85,.09)}
+.cartao h3{margin:8px 0;color:var(--azul);font-size:19px}
+.cartao p{color:var(--texto);line-height:1.6}
+.etiqueta{color:var(--verde);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.acao,.botao{display:inline-block;border:0;border-radius:8px;padding:11px 17px;background:var(--menta);color:var(--azul);font:800 14px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.acao:hover,.botao:hover{background:#25B48D}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #B9C8D8;border-radius:9px;font:inherit;color:var(--azul);background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(53,201,160,.45);outline-offset:2px}
+label{display:block;font-weight:800;margin:14px 0 7px}
+footer{background:var(--azul);color:#fff;text-align:center;padding:30px 18px;margin-top:25px}
+footer p{margin:5px}
+.mensagem{padding:13px 16px;border-radius:9px;background:#E7F8F2;color:var(--verde);font-weight:700;margin-top:15px}
+.lista-simples{padding-left:20px;color:var(--texto);line-height:1.9}
+.materia-estudo{margin:18px 0;border:1px solid var(--borda);border-radius:13px;overflow:hidden;background:#fff}
+.cabecalho-materia{padding:15px 18px;background:#F0F7F6;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.cabecalho-materia h3{margin:0;color:var(--azul);font-size:18px}
+.lista-aulas-estudo{list-style:none;padding:5px 18px;margin:0}
+.lista-aulas-estudo li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #EDF1F5;color:var(--texto)}
+.lista-aulas-estudo li:last-child{border-bottom:0}
+.lista-aulas-estudo input{width:auto;accent-color:var(--verde)}
+.aula-concluida{color:var(--verde)!important;text-decoration:line-through}
+.link-curso{font-size:13px;font-weight:800;color:var(--verde);text-decoration:none}
+.link-curso:hover{text-decoration:underline}
+@media(max-width:600px){.cabecalho,.cabecalho-direita{justify-content:center;text-align:center;flex-wrap:wrap}nav a{margin:2px;padding:8px 10px;font-size:14px}main{padding:15px 12px 30px}.hero{padding:45px 18px}section{padding:22px 17px}}
+</style>
+</head>
+<body>
+
+<header><div class="cabecalho">
+<h2>Educa<span class="logo">Mundo</span></h2>
+<div class="cabecalho-direita"><p class="slogan">Educação gratuita para todos</p><a class="acao" href="index.html#cadastro">Conheça o projeto</a></div>
+</div></header>
+<nav aria-label="Menu principal">
+<a href="index.html">Início</a>
+<a href="cursos-educamundo.html">Cursos</a>
+<a href="materiais.html">Materiais Educativos</a>
+<a href="meus-estudos.html" aria-current="page">Meus Estudos</a>
+<a href="sobre.html">Sobre o Projeto</a>
+<a href="contato.html">Contato</a>
+</nav>
+
+<main>
+
+<section class="hero">
+<p class="linha-menta">ORGANIZE SUA JORNADA</p>
+<h1>Meus Estudos</h1>
+<p>Acompanhe seu progresso nos cursos, organize suas metas e registre o que deseja estudar em seguida.</p>
+</section>
+<section>
+<h2 class="titulo-secao">Seu progresso nos cursos</h2>
+<p class="introducao">Aqui estão todas as matérias e aulas disponíveis no EducaMundo. Marque uma aula como concluída ou acompanhe o progresso diretamente pelo curso. As alterações ficam salvas neste navegador.</p>
+<div class="grade">
+<div class="cartao"><span class="etiqueta">Aulas concluídas</span><h3 id="totalAulas" style="font-size:32px">0</h3><p>Somatório das aulas marcadas como concluídas.</p></div>
+<div class="cartao"><span class="etiqueta">Cursos iniciados</span><h3 id="totalCursos" style="font-size:32px">0</h3><p>Cursos em que você já concluiu pelo menos uma aula.</p></div>
+<div class="cartao"><span class="etiqueta">Cursos finalizados</span><h3 id="cursosFinalizados" style="font-size:32px">0</h3><p>Cursos com todas as aulas concluídas.</p></div>
+</div>
+<div id="detalheProgresso" style="margin-top:22px"></div>
+<p id="avisoProgresso" class="mensagem" hidden>Seu progresso ainda não aparece aqui. Entre em Cursos, escolha uma aula e marque-a como concluída. Use o mesmo navegador para manter os dados.</p>
+</section>
+<section>
+<h2 class="titulo-secao">Minha lista de estudos</h2>
+<p class="introducao">Adicione assuntos que deseja estudar. A lista fica salva neste navegador.</p>
+<form id="formMeta" style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="novaMeta" type="text" placeholder="Ex.: Revisar porcentagem" required maxlength="100" style="flex:1 1 250px">
+<button class="acao" type="submit">Adicionar à lista</button>
+</form>
+<ul id="listaMetas" class="lista-simples"></ul>
+<p id="semMetas" class="introducao" hidden>Nenhuma meta adicionada ainda.</p>
+</section>
+<section>
+<h2 class="titulo-secao">Continue aprendendo</h2>
+<div class="grade">
+<article class="cartao"><h3>Cursos gratuitos</h3><p>Volte ao catálogo, escolha um assunto e continue de onde parou.</p><a class="acao" href="cursos-educamundo.html">Ir para Cursos</a></article>
+<article class="cartao"><h3>Materiais educativos</h3><p>Consulte resumos e guias para complementar as aulas.</p><a class="acao" href="materiais.html">Ver materiais</a></article>
+</div>
+</section>
+
+</main>
+<footer>
+<p><strong>EducaMundo — Educação para Todos</strong></p>
+<p>Aprender transforma. Oportunidades mudam vidas.</p>
+</footer>
+
+<script>
+const CHAVE='educamundo-progresso-cursos-v1';
+const cursosInfo=[{"id":"matematica-basica","titulo":"Matemática básica","categoria":"Matemática","aulas":["As quatro operações","Frações no cotidiano","Porcentagem"]},{"id":"ingles-iniciante","titulo":"Inglês para iniciantes","categoria":"Idiomas","aulas":["Cumprimentos","Apresentando-se","Números e idade"]},{"id":"informatica-basica","titulo":"Informática básica","categoria":"Tecnologia","aulas":["Conhecendo o computador","Arquivos e pastas","Segurança na internet"]},{"id":"preparacao-emprego","titulo":"Preparação para o primeiro emprego","categoria":"Profissões","aulas":["Montando seu currículo","Entrevista de emprego","Postura profissional"]},{"id":"matematica-financeira","titulo":"Matemática financeira","categoria":"Matemática","aulas":["Descontos e acréscimos","Juros simples","Planejamento de orçamento"]},{"id":"geometria-basica","titulo":"Geometria básica","categoria":"Matemática","aulas":["Formas geométricas","Perímetro","Área de retângulos"]},{"id":"equacoes-primeiro-grau","titulo":"Equações do primeiro grau","categoria":"Matemática","aulas":["O que é uma equação?","Isolando a incógnita","Conferindo o resultado"]},{"id":"espanhol-iniciante","titulo":"Espanhol para iniciantes","categoria":"Idiomas","aulas":["Saudações em espanhol","Números e apresentações","Frases do cotidiano"]},{"id":"ingles-vocabulario","titulo":"Vocabulário em inglês","categoria":"Idiomas","aulas":["Objetos e lugares","Dias e horários","Cores e descrições"]},{"id":"gramatica-ingles","titulo":"Gramática essencial do inglês","categoria":"Idiomas","aulas":["Pronomes pessoais","Verbo to be","Formando perguntas"]},{"id":"logica-programacao","titulo":"Lógica de programação","categoria":"Tecnologia","aulas":["O que é um algoritmo?","Variáveis e dados","Decisões e condições"]},{"id":"html-css-iniciante","titulo":"Criação de páginas com HTML e CSS","categoria":"Tecnologia","aulas":["Estrutura HTML","Estilização com CSS","Links e imagens"]},{"id":"seguranca-digital","titulo":"Segurança na internet","categoria":"Tecnologia","aulas":["Senhas seguras","Golpes e mensagens falsas","Privacidade e dados pessoais"]},{"id":"educacao-financeira","titulo":"Educação financeira pessoal","categoria":"Profissões","aulas":["Necessidades e desejos","Metas e reserva","Consumo consciente"]},{"id":"empreendedorismo","titulo":"Noções de empreendedorismo","categoria":"Profissões","aulas":["Identificando oportunidades","Público e proposta de valor","Planejamento inicial"]},{"id":"comunicacao-trabalho","titulo":"Comunicação no ambiente de trabalho","categoria":"Profissões","aulas":["Comunicação clara","Trabalho em equipe","Feedback e resolução de conflitos"]}];
+function lerProgresso(){try{return JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}}catch(e){return {}}}
+function salvarProgresso(dados){localStorage.setItem(CHAVE,JSON.stringify(dados));}
+function atualizarProgresso(){
+ const dados=lerProgresso();let aulas=0,iniciados=0,finalizados=0;
+ const area=document.getElementById('detalheProgresso');
+ area.innerHTML=cursosInfo.map(c=>{
+  const feitas=Array.isArray(dados[c.id])?dados[c.id]:[];
+  const quantidade=c.aulas.reduce((total,_,indice)=>total+(feitas.includes(indice)?1:0),0);
+  aulas+=quantidade;if(quantidade>0)iniciados++;if(quantidade===c.aulas.length)finalizados++;
+  const pct=Math.round(quantidade/c.aulas.length*100);
+  const itens=c.aulas.map((nome,indice)=>`<li><input type="checkbox" aria-label="Marcar ${nome} como concluída" data-curso="${c.id}" data-aula="${indice}" ${feitas.includes(indice)?'checked':''}><span class="${feitas.includes(indice)?'aula-concluida':''}">${indice+1}. ${nome}</span></li>`).join('');
+  return `<article class="materia-estudo"><div class="cabecalho-materia"><div><span class="etiqueta">${c.categoria}</span><h3>${c.titulo}</h3></div><span><strong>${quantidade}/${c.aulas.length}</strong> aulas concluídas</span></div><div style="height:7px;background:#E7EDF3"><div style="height:100%;width:${pct}%;background:#35C9A0"></div></div><ul class="lista-aulas-estudo">${itens}</ul><div style="padding:0 18px 15px"><a class="link-curso" href="cursos-educamundo.html">Acessar curso →</a></div></article>`;
+ }).join('');
+ document.getElementById('totalAulas').textContent=aulas;
+ document.getElementById('totalCursos').textContent=iniciados;
+ document.getElementById('cursosFinalizados').textContent=finalizados;
+ document.getElementById('avisoProgresso').hidden=aulas>0;
+ area.querySelectorAll('input[type=checkbox][data-curso]').forEach(cb=>cb.addEventListener('change',()=>{
+  const atual=lerProgresso(),id=cb.dataset.curso,indice=Number(cb.dataset.aula);
+  if(!Array.isArray(atual[id]))atual[id]=[];
+  atual[id]=cb.checked?[...new Set([...atual[id],indice])]:atual[id].filter(n=>n!==indice);
+  salvarProgresso(atual);atualizarProgresso();
+ }));
+}
+const KEY_METAS='educamundo-minhas-metas-v1';
+function lerMetas(){try{return JSON.parse(localStorage.getItem(KEY_METAS)||'[]')}catch(e){return []}}
+function salvarMetas(m){localStorage.setItem(KEY_METAS,JSON.stringify(m));}
+function renderMetas(){const metas=lerMetas();const lista=document.getElementById('listaMetas');lista.innerHTML='';metas.forEach((m,i)=>{const li=document.createElement('li');const cb=document.createElement('input');cb.type='checkbox';cb.checked=m.feita;cb.style.width='auto';cb.addEventListener('change',()=>{const atual=lerMetas();atual[i].feita=cb.checked;salvarMetas(atual);renderMetas();});const span=document.createElement('span');span.textContent=' '+m.texto; if(m.feita)span.style.textDecoration='line-through';const del=document.createElement('button');del.textContent='Remover';del.className='acao';del.style.marginLeft='12px';del.addEventListener('click',()=>{const atual=lerMetas();atual.splice(i,1);salvarMetas(atual);renderMetas();});li.append(cb,span,del);lista.appendChild(li);});document.getElementById('semMetas').hidden=metas.length>0;}
+document.getElementById('formMeta').addEventListener('submit',e=>{e.preventDefault();const campo=document.getElementById('novaMeta');const texto=campo.value.trim();if(!texto)return;const metas=lerMetas();metas.push({texto,feita:false});salvarMetas(metas);campo.value='';renderMetas();});
+window.addEventListener('storage',atualizarProgresso);
+atualizarProgresso();renderMetas();
+</script>
+
+</body>
+</html>

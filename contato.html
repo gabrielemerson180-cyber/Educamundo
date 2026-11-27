@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EducaMundo - Contato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--azul:#102D55;--menta:#35C9A0;--verde:#168C70;--fundo:#F4F7FB;--texto:#53657A;--borda:#E0E7EF}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--azul);font-family:'Nunito',sans-serif}
+header{background:#fff;padding:14px 20px;border-bottom:1px solid var(--borda)}
+.cabecalho{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+header h2{margin:0;color:var(--azul);font:700 26px 'Poppins',sans-serif}
+.logo{color:var(--menta)}
+.cabecalho-direita{display:flex;align-items:center;gap:20px}
+.slogan{margin:0;color:var(--texto);font-size:15px}
+nav{position:sticky;top:0;z-index:10;padding:10px;text-align:center;background:var(--azul);box-shadow:0 4px 14px rgba(16,45,85,.18)}
+nav a{display:inline-block;margin:2px 4px;padding:8px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current="page"]{background:var(--menta);color:var(--azul)}
+main{max-width:1150px;margin:auto;padding:28px 20px 45px}
+section{background:#fff;border-radius:18px;padding:30px;margin:24px 0;box-shadow:0 8px 24px rgba(16,45,85,.07)}
+h1,h2,h3{font-family:'Poppins',sans-serif}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:58px 25px;background:linear-gradient(135deg,#102D55,#1B4A7E)}
+.hero:after{content:"";position:absolute;width:250px;height:250px;right:-85px;top:-115px;border-radius:50%;background:rgba(53,201,160,.2)}
+.hero>*{position:relative;z-index:1}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px)}
+.hero p{max-width:700px;margin:auto;color:#E8EFF7;font-size:17px;line-height:1.7}
+.linha-menta{color:var(--menta)!important;font-weight:800;margin-bottom:10px!important}
+.titulo-secao{margin:0 0 8px;color:var(--verde);font-size:25px}
+.introducao{color:var(--texto);margin-top:0;line-height:1.7}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.cartao{border:1px solid var(--borda);border-radius:14px;padding:22px;background:#fff;transition:transform .2s,box-shadow .2s}
+.cartao:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(16,45,85,.09)}
+.cartao h3{margin:8px 0;color:var(--azul);font-size:19px}
+.cartao p{color:var(--texto);line-height:1.6}
+.etiqueta{color:var(--verde);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.acao,.botao{display:inline-block;border:0;border-radius:8px;padding:11px 17px;background:var(--menta);color:var(--azul);font:800 14px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.acao:hover,.botao:hover{background:#25B48D}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #B9C8D8;border-radius:9px;font:inherit;color:var(--azul);background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(53,201,160,.45);outline-offset:2px}
+label{display:block;font-weight:800;margin:14px 0 7px}
+footer{background:var(--azul);color:#fff;text-align:center;padding:30px 18px;margin-top:25px}
+footer p{margin:5px}
+.mensagem{padding:13px 16px;border-radius:9px;background:#E7F8F2;color:var(--verde);font-weight:700;margin-top:15px}
+.lista-simples{padding-left:20px;color:var(--texto);line-height:1.9}
+@media(max-width:600px){.cabecalho,.cabecalho-direita{justify-content:center;text-align:center;flex-wrap:wrap}nav a{margin:2px;padding:8px 10px;font-size:14px}main{padding:15px 12px 30px}.hero{padding:45px 18px}section{padding:22px 17px}}
+</style>
+</head>
+<body>
+
+<header><div class="cabecalho">
+<h2>Educa<span class="logo">Mundo</span></h2>
+<div class="cabecalho-direita"><p class="slogan">Educação gratuita para todos</p><a class="acao" href="index.html#cadastro">Conheça o projeto</a></div>
+</div></header>
+<nav aria-label="Menu principal">
+<a href="index.html">Início</a>
+<a href="cursos-educamundo.html">Cursos</a>
+<a href="materiais.html">Materiais Educativos</a>
+<a href="meus-estudos.html">Meus Estudos</a>
+<a href="sobre.html">Sobre o Projeto</a>
+<a href="contato.html" aria-current="page">Contato</a>
+</nav>
+
+<main>
+
+<section class="hero">
+<p class="linha-menta">FALE COM A GENTE</p>
+<h1>Entre em contato</h1>
+<p>Tem uma dúvida, sugestão ou encontrou algo que podemos melhorar? Envie uma mensagem para o EducaMundo.</p>
+</section>
+<section>
+<h2 class="titulo-secao">Envie sua mensagem</h2>
+<p class="introducao">Preencha os campos abaixo. Ao enviar, seu aplicativo de e-mail será aberto com a mensagem preparada. Este formulário é uma demonstração e não armazena nem envia dados para um servidor.</p>
+<form id="formContato">
+<label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required maxlength="100">
+<label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+<label for="assunto">Assunto</label><select id="assunto" name="assunto" required><option value="">Selecione um assunto</option><option>Dúvida sobre os cursos</option><option>Materiais educativos</option><option>Sugestão para a plataforma</option><option>Problema no site</option><option>Outro assunto</option></select>
+<label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="6" placeholder="Escreva sua mensagem..." required maxlength="2000"></textarea>
+<button class="acao" type="submit">Preparar e-mail</button>
+<p id="retornoContato" class="mensagem" hidden></p>
+</form>
+</section>
+<section>
+<h2 class="titulo-secao">Sua participação é importante</h2>
+<p>O EducaMundo é um projeto em desenvolvimento. Comentários e sugestões ajudam a identificar melhorias e pensar em novos conteúdos para a plataforma.</p>
+</section>
+
+</main>
+<footer>
+<p><strong>EducaMundo — Educação para Todos</strong></p>
+<p>Aprender transforma. Oportunidades mudam vidas.</p>
+</footer>
+
+<script>
+document.getElementById('formContato').addEventListener('submit',function(event){
+event.preventDefault();
+const nome=document.getElementById('nome').value.trim();
+const email=document.getElementById('email').value.trim();
+const assunto=document.getElementById('assunto').value;
+const mensagem=document.getElementById('mensagem').value.trim();
+if(!nome||!email||!assunto||!mensagem)return;
+const corpo=`Nome: ${nome}%0D%0AE-mail: ${email}%0D%0A%0D%0A${encodeURIComponent(mensagem)}`;
+const link=`mailto:?subject=${encodeURIComponent('[EducaMundo] '+assunto)}&body=${corpo}`;
+document.getElementById('retornoContato').hidden=false;
+document.getElementById('retornoContato').textContent='Seu aplicativo de e-mail será aberto. Como o projeto ainda não possui um servidor de envio, a mensagem precisa ser enviada por você.';
+window.location.href=link;
+});
+</script>
+
+</body>
+</html>
